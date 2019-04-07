@@ -1,12 +1,26 @@
 ## Toutes les fonctions opérationnelles du module
 
+> Fonction gérant l'ensemble des fonctions tactique. utilisations conseillé !
 
-fnc_tactique_renfortterrestre -génère un ou plusieurs groupes de soldat embarqué cherchant à se déployer sur la zone
-fnc_tactique_contreattaque    -génère un ou plusieurs groupes de soldat à pied + véhicules cherchant à attaquer une position
-fnc_tactique_appuihelico      -génère un appui aérien (fonctionne avec les factions possédant des hélicos de combat
-fnc_tactique_insertion        -génère un hélicoptère de transport cherchant à déposer des troupes pour renforcement de la zone
+**fnc_tactique_plannification**
 
-fnc_tactique_plannification   -Fonction gérant l'ensemble des fonctions tactique. utilisations conseillé !
+***
+
+> génère un ou plusieurs groupes de soldat embarqué cherchant à se déployer sur la zone
+
+**fnc_tactique_renfortterrestre** 
+
+> génère un ou plusieurs groupes de soldat à pied + véhicules cherchant à attaquer une position
+
+**fnc_tactique_contreattaque**
+
+> génère un appui aérien (fonctionne avec les factions possédant des hélicos de combat
+
+**fnc_tactique_appuihelico** 
+
+> génère un hélicoptère de transport cherchant à déposer des troupes pour renforcement de la zone
+
+**fnc_tactique_insertion**      
 
 
 ***
