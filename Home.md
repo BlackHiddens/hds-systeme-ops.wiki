@@ -60,3 +60,44 @@ sontdesappuispilotes = [];
 sontdesappuiscontractor = [];
 
 ```
+## Maintenant, où doit-je écrire mon scénario ?
+
+> dans le fichier init-scenario.sqf qui se trouve dans hdssystem\init-scenario.sqf
+
+Ce fichier est votre journal de bord. C'est lui qui déroulera votre mission.
+2 exemples de missions. Un scénario de soirée et une mission public à laisser tourner en semaine.
+
+**Exemple d'une mission publique.**
+```sqf
+//initialisation du contexte de mission
+[0,0,10] call fnc_scenario_init; //[nombre_tache_scenario,prix_renumeration,pointdevehicule] call fnc_scenario_init;
+[3,west] call fnc_renfort_init;  //[nombre_appel_renfort,camps_des_renforts] call fnc_renfort_init
+[] spawn fnc_engima_traffic;     //traffic routier civil
+
+//[<entier>:rayon,<entier>:faction,<entier>:nombremissions,<tableau>:typelocalisation,<booleen>:civil,<booleen>:factionaléatoire] spawn fnc_hds_missions;
+
+[150,1,5,1,["NameVillage","NameLocal"],true,true] spawn fnc_hds_missions;
+
+```
+**Exemple d'un scénario privé.**
+```sqf
+//initialisation du contexte de mission
+[0,0,10] call fnc_scenario_init; //[nombre_tache_scenario,prix_renumeration,pointdevehicule] call fnc_scenario_init;
+[3,west] call fnc_renfort_init;  //[nombre_appel_renfort,camps_des_renforts] call fnc_renfort_init
+[] spawn fnc_engima_traffic;     //traffic routier civil
+//-----------------Objectifs et déroulement----------------------
+//le hds-tactique surveille la zone et peut créer des évènements inconnu
+[[4506.92,5729.59,0],500,6,3,5] spawn fnc_tactique_plannification;
+//Une mission d'extraction de pilote est générée
+[[4506.92,5729.59,0],[4847.85,4598.72,0],[otage_0,otage_1],"pilotes de l'IDAP","Trouver et libérer les pilotes de l'IDAP",50,false] spawn fnc_scenario_otage;
+
+//Attendre qu'une mission soit faite
+waituntil {tache_scenario > 1};
+
+//une contre attaque ennemi est donnée au coordonnée indiquée
+[[4502.1,5681.85,0],2,5,700,6,false] spawn fnc_tactique_contreattaque;
+
+```
+
+> des exemples simples. cela vous permettra de vous concentrer sur l'ambiance de votre mission et non sa mécanique et son déroulement.
+Si vous souhaitez plus d'informations, il est possible de poser vos questions
