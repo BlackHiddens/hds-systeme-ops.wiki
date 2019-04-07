@@ -25,7 +25,7 @@
 
 ***
 
-**fnc_tactique_plannification;**
+**fnc_tactique_plannification**
 > Fonction gérant l'ensemble des fonctions tactique. utilisations conseillé !
 
 ```sqf
