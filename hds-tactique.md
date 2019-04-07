@@ -25,6 +25,24 @@
 
 ***
 
+**fnc_tactique_plannification;**
+> Fonction gérant l'ensemble des fonctions tactique. utilisations conseillé !
+
+```sqf
+/*
+ 0 : <tableau> | coordonner centre de la surveillance
+ 1 : <entier>  | taille en mètres de la la zone de surveillance
+ 2 : <entier>  | camps  (0<csat>,1<aaf>,2<usa>,3<fia>,4<afrique>,5<russe>,6<radicaliste>)
+ 3 : <entier>  | nombre minimum d'opération qui le système peut organiser
+ 4 : <entier>  | nombre maximum d'opération qui le système peut organiser
+
+Exemple 
+*/
+[[4506.92,5729.59,0],500,6,3,5] spawn fnc_tactique_plannification;
+```
+
+***
+
 **fnc_tactique_contreattaque**
 > Fait apparaitre des troupes autour d'une position afin d'attaquer cette dernière
 
