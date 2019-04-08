@@ -88,6 +88,8 @@ Ce fichier est votre journal de bord. C'est lui qui déroulera votre mission.
 //-----------------Objectifs et déroulement----------------------
 //le hds-tactique surveille la zone et peut créer des évènements inconnu
 [[4506.92,5729.59,0],500,6,3,5] spawn fnc_tactique_plannification;
+//le hds_occupation génère des ennemi dans la zone
+[[4506.92,5729.59,0],1,6,500,false] spawn fnc_hds_occupations;
 //Une mission d'extraction de pilote est générée
 [[4506.92,5729.59,0],[4847.85,4598.72,0],[otage_0,otage_1],"pilotes de l'IDAP","Trouver et libérer les pilotes de l'IDAP",50,false] spawn fnc_scenario_otage;
 
