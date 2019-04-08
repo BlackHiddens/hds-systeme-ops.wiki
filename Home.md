@@ -44,14 +44,14 @@ sontdeslieudesoin = [soins];    //Liste des objets qui sont des lieux de soins
 sontdesarsenales = [];          //Liste des objets qui sont des arsenales
 sontdespostesdecommunications = []; //liste des objets qui sont des terminal de communications (Il met à disposition des ressources pour les joueurs)
 estungarage = [];                   //Liste des objets pouvant faire aussi de terminal de garage ainsi que la position de spawn des véhicules achetés
-
+//Tous les slots
 sontdesmanageurs = ["chef_one","chef_two"];
 sontdesexpertcoms = ["communication_one","communication_two"];
 sontdesmedecins = ["medecin_one","medecin_two"];
 sontdesingenieurs = ["mecano_one","mecano_two"];
 sontdespilotes = ["pilote_one","pilote_two"];
 sontdescontractor = ["contractor_1","contractor_2","contractor_3","contractor_4"];
-
+//Tous les appui
 sontdesappuismanageurs = [Demandeur_appui];
 sontdesappuisexoertcoms = [Demandeur_appui];
 sontdesappuismedicals = [];
