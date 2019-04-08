@@ -18,7 +18,7 @@
 ```sqf
 /*
  0 : <tableau> | coordonner centre de la surveillance
- 1 : <entier>  | taille en mètres de la la zone de surveillance
+ 1 : <entier>  | taille en mètres de la zone de surveillance
  2 : <entier>  | camps  (0<csat>,1<aaf>,2<usa>,3<fia>,4<afrique>,5<russe>,6<radicaliste>)
  3 : <entier>  | nombre minimum d'opération qui le système peut organiser
  4 : <entier>  | nombre maximum d'opération qui le système peut organiser
