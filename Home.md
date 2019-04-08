@@ -51,7 +51,7 @@ sontdesmedecins = ["medecin_one","medecin_two"];
 sontdesingenieurs = ["mecano_one","mecano_two"];
 sontdespilotes = ["pilote_one","pilote_two"];
 sontdescontractor = ["contractor_1","contractor_2","contractor_3","contractor_4"];
-//Tous les appui
+//Tous les appuis
 sontdesappuismanageurs = [Demandeur_appui];
 sontdesappuisexoertcoms = [Demandeur_appui];
 sontdesappuismedicals = [];
