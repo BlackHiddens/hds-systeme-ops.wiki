@@ -26,7 +26,7 @@ Afin d'installer le script, vous devez déposer le contenu du dossier **hds-ops*
 
 # Interagir comment ?
 
-> Puis le paramétrer
+> Puis par les paramètres
 
 **hds-ops** doit être avant toutes choses configuré selon la mission que vous préparer.
 Cela se fera via le fichier **mes-parametres.sqf** qui se situe à la racine du dossier arma 3.
@@ -35,9 +35,9 @@ Voici comment ce présente le fichier et ce qui vous concerne
 
 ```sqf
 //Mes outils
-hdsversion = "hdss-ops.alpha";   //Nom de la version du hds-systeme-ops. Si le hds-systeme-ops annonce des choses il le fera sous ce nom
-hdsnombase = ["hdss-ros-base"];  //placer un marqueur sur votre base afin qu'elle soit prise en compte par le script (facultatif mais conseillé en mission automatique)
-hdssysteme = false;              //hds-systeme-ops en mode débug. il annonce tous ce qu'il fait
+hdsversion = "hdss-ops.alpha";   //Version du hds-systeme-opsn
+hdsnombase = ["hdss-ros-base"];  //Nom du marqueur de votre base (Optionnel)
+hdssysteme = false;              //Mode debuggé activé
 //Tous mes objets scriptés
 lelieuestunvehicule = false;     //Le lieu médical est un véhicule ? sinon c'est un lieu
 sontdeslieudesoin = [soins];    //Liste des objets qui sont des lieux de soins
