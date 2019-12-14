@@ -26,7 +26,7 @@ Afin d'installer le script, vous devez déposer le contenu du dossier **hds-ops*
 
 # Interagir comment ?
 
-> Puis par les paramètres
+> En modifiant les paramètres
 
 **hds-ops** doit être avant toutes choses configuré selon la mission que vous préparer.
 Cela se fera via le fichier **mes-parametres.sqf** qui se situe à la racine du dossier arma 3.
