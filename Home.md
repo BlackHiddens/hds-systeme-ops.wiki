@@ -43,7 +43,7 @@ lelieuestunvehicule = false;     //Le lieu médical est un véhicule ? sinon c'e
 sontdeslieudesoin = [soins];    //Liste des objets qui sont des lieux de soins
 sontdesarsenales = [];          //Liste des objets qui sont des arsenales
 sontdespostesdecommunications = []; //liste des objets qui sont des terminal de communications (Il met à disposition des ressources pour les joueurs)
-estungarage = [];                   //Liste des objets pouvant faire aussi de terminal de garage ainsi que la position de spawn des véhicules achetés
+estungarage = [ordinateur,[3018.75,5884.02,0]];//objet pouvant faire aussi de terminal de garage ainsi que la position de spawn des véhicules achetés
 //Tous les slots
 sontdesmanageurs = ["chef_one","chef_two"];
 sontdesexpertcoms = ["communication_one","communication_two"];
