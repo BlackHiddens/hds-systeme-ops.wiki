@@ -13,7 +13,7 @@ hds-ops fonctionne en synergie avec les sous projet ci-dessous appelé **modules
 ### hds-occupations
 > Ce module regroupe plusieurs fonctions ayant pour but de générer de l'occupation sur zone. Cela va du civil au personnel dangereux. Il travail en synergie avec les autres modules afin d'affiner ses performance et ses possibilités.
 
-### hds-occupations
+### hds-scenario
 > Ce module regroupe plusieurs fonctions ayant pour but de vous permettre de créer un scénario très détaillés. il possible aussi l'un des fichiers les plus important. int-scenario.sqf qui sera littéralement votre feuille d'instruction pour créer lé déroulement de votre scénario ou et opération. 
 
 ***
