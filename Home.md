@@ -85,6 +85,7 @@ Ce fichier est votre journal de bord. C'est lui qui déroulera votre mission.
 [0,0,10] call fnc_scenario_init; //[nombre_tache_scenario,prix_renumeration,pointdevehicule] call fnc_scenario_init;
 [3,west] call fnc_renfort_init;  //[nombre_appel_renfort,camps_des_renforts] call fnc_renfort_init
 [] spawn fnc_engima_traffic;     //traffic routier civil
+
 //-----------------Objectifs et déroulement----------------------
 //le hds-tactique surveille la zone et peut créer des évènements inconnu
 [[4506.92,5729.59,0],500,6,3,5] spawn fnc_tactique_plannification;
