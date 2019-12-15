@@ -111,7 +111,7 @@ Exemple
 
 ```sqf
 /*
-["_Position","_ConditionReussite","_ConditionEchec","_NomTache","_Description","_Taille","_Visible"];
+
  0 : <tableau> | coordonné centrale de la mission
  1 : <trigger> | Nom du trigger en jeux qui sera surveillé pour la réussite de la tâche
  2 : <trigger> | Nom du trigger en jeux qui sera surveillé pour l'échec de la tâche
