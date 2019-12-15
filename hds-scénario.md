@@ -105,3 +105,24 @@ Exemple
 ```
 
 ***
+
+**fnc_scenario_personnalisee**
+> Configure la tâche et les mécaniques nécessaire pour créer un tâche personnalisée.
+
+```sqf
+/*
+["_Position","_ConditionReussite","_ConditionEchec","_NomTache","_Description","_Taille","_Visible"];
+ 0 : <tableau> | coordonné centrale de la mission
+ 1 : <trigger> | Nom du trigger en jeux qui sera surveillé pour la réussite de la tâche
+ 2 : <trigger> | Nom du trigger en jeux qui sera surveillé pour l'échec de la tâche
+ 3 : <texte>   | Nom de la tâche à exécuter
+ 4 : <texte>   | Description de la tâche
+ 5 : <entier>  | Taille du secteur de mission
+ 6 : <booleen> | Masquer ou Afficher les marqueurs affiché sur le carte (false ou true)
+
+Exemple
+*/
+[[4506.92,5729.59,0],trigger_0,trigger_1,"Interdire secteur","Interdire le secteur pendant 10s",100,false] spawn fnc_scenario_personnalisee;
+```
+
+***
