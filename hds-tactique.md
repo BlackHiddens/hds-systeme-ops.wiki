@@ -11,7 +11,7 @@
 **fnc_tactique_insertion**      
 
 > Pour rappel, les camps sont identifiés par des numéro allant de 0 à 7
->0<csat>,1<aaf>,2<usa>,3<fia>,4<afrique>,5<russe>,6<radicaliste>
+> 0 csat,1 aaf ,2 usa(rhs),3 fia,4 afrique(project opfor) ,5 russe(rhs),6 radicaliste(project opfor)
 
 ***
 
