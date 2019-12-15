@@ -171,14 +171,33 @@ Exemple
 
  0 : <tableau> | coordonné centrale de la mission
  1 : <objet>   | L'objet qui sera piratable (un seul objet)
- 1 : <texte>   | Nom de la tâche (des données)
- 1 : <texte>   | Description (des données)
- 2 : <entier>  | Taille du secteur de mission
- 2 : <booleen> | Masquer ou Afficher les marqueurs affiché sur le carte (false ou true)
+ 2 : <texte>   | Nom de la tâche (des données)
+ 3 : <texte>   | Description (des données)
+ 4 : <entier>  | Taille du secteur de mission
+ 5 : <booleen> | Masquer ou Afficher les marqueurs affiché sur le carte (false ou true)
 
 Exemple
 */
 [[4506.92,5729.59,0],Ordinateur,"Données","Télécharger les données",100,false] spawn fnc_scenario_telecharger;
+```
+
+***
+
+**fnc_scenario_voler**
+> Configure la tâche et les mécaniques nécessaire pour créer une tâche de larcin.
+
+```sqf
+/*
+params ["_Position","_Cible","_NomCible","_Description"];
+
+ 0 : <tableau> | coordonné centrale du lieu de livraison
+ 1 : <objet>   | L'objet à subtiliser (un seul objet)
+ 2 : <texte>   | Nom de la tâche (de l'objet)
+ 3 : <texte>   | Description
+
+Exemple
+*/
+[[4506.92,5729.59,0],Camion_0,"Un camion","Voler le camion"] spawn fnc_scenario_voler;
 ```
 
 ***
