@@ -26,7 +26,7 @@ Afin d'installer le script, vous devez déposer le contenu du dossier **hds-ops*
 
 # Interagir comment ?
 
-> En modifiant les paramètres
+> En modifiant les paramètres pour commencer
 
 **hds-ops** doit être avant toutes choses configurer selon la mission que vous préparez.
 Cela se fera via le fichier **mes-parametres.sqf** qui se situe à la racine du dossier arma 3.
@@ -66,6 +66,7 @@ sontdesappuiscontractor = [];
 
 Ce fichier est votre journal de bord. C'est lui qui déroulera votre mission.
 2 exemples de missions. Un scénario de soirée et une mission public à laisser tourner en semaine.
+C'est le seul autre fichier dans lequel vous devriez écrire
 
 **Exemple d'une mission publique.**
 ```sqf
