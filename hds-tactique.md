@@ -50,15 +50,47 @@ Exemple
 ***
 
 **fnc_tactique_appuihelico**
-> Fait apparaitre des renforts héliporté selon la faction qui tentera de prendre d'assaut la position
+> Fait apparaitre un hélicoptère de combat selon la faction patrouillant dans le secteur
+
+```sqf
+/*
+ 0 : <tableau> | coordonner de la destination de l'attaque
+ 1 : <entier>  | Distance d'approche et de patrouille
+ 2 : <entier>  | Camps généré (0<csat>,1<aaf>,2<usa>,3<fia>,4<afrique>,5<russe>,6<radicaliste>,7<état_islamique>)
+
+Exemple 
+*/
+[[4502.1,5681.85,0],300,0] spawn fnc_tactique_appuihelico;
+```
+
+***
+
+**fnc_tactique_insertion**
+> Fait apparaitre des renfort héliporté selon la faction qui auront pour objectif "rechercher et détruire"
 
 ```sqf
 /*
  0 : <tableau> | coordonner de la destination de l'attaque
  1 : <entier>  | Distance d'approche
- 2 : <entier>  | Camps généré (0<csat>,1<aaf>,2<usa>,3<fia>,4<afrique>,5<russe>,6<radicaliste>, 7<état islamique>)
+ 2 : <entier>  | Camps généré (0<csat>,1<aaf>,2<usa>,3<fia>,4<afrique>,5<russe>,6<radicaliste>,7<état_islamique>)
 
 Exemple 
 */
-[[4502.1,5681.85,0],300,0] spawn fnc_tactique_appuihelico;
+[[4502.1,5681.85,0],300,0] spawn fnc_tactique_insertion;
+```
+
+***
+
+**fnc_tactique_renfortterrestre**
+> Généré un véhicules de transport remplis de soldats selon la faction passée en paramètre.
+
+```sqf
+/*
+ 0 : <tableau> | coordonner de la destination de l'attaque
+ 1 : <entier>  | Distance d'approche
+ 2 : <entier>  | Camps généré (0<csat>,1<aaf>,2<usa>,3<fia>,4<afrique>,5<russe>,6<radicaliste>,7<état_islamique>)
+
+Exemple 
+*/
+[[4502.1,5681.85,0],300,0] spawn fnc_tactique_renfortterrestre;
 ```
