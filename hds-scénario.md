@@ -162,3 +162,23 @@ Exemple
 ```
 
 ***
+
+**fnc_scenario_telecharger**
+> Configure la tâche et les mécaniques nécessaire pour créer une tâche de téléchargement de données.
+
+```sqf
+/*
+
+ 0 : <tableau> | coordonné centrale de la mission
+ 1 : <objet>   | L'objet qui sera piratable (un seul objet)
+ 1 : <texte>   | Nom de la tâche (des données)
+ 1 : <texte>   | Description (des données)
+ 2 : <entier>  | Taille du secteur de mission
+ 2 : <booleen> | Masquer ou Afficher les marqueurs affiché sur le carte (false ou true)
+
+Exemple
+*/
+[[4506.92,5729.59,0],Ordinateur,"Données","Télécharger les données",100,false] spawn fnc_scenario_telecharger;
+```
+
+***
