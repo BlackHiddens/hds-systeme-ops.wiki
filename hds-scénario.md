@@ -107,7 +107,7 @@ Exemple
 ***
 
 **fnc_scenario_personnalisee**
-> Configure la tâche et les mécaniques nécessaire pour créer un tâche personnalisée.
+> Configure la tâche et les mécaniques nécessaire pour créer une tâche personnalisée.
 
 ```sqf
 /*
@@ -123,6 +123,42 @@ Exemple
 Exemple
 */
 [[4506.92,5729.59,0],trigger_0,trigger_1,"Interdire secteur","Interdire le secteur pendant 10s",100,false] spawn fnc_scenario_personnalisee;
+```
+
+***
+
+**fnc_scenario_rejoindre**
+> Configure la tâche et les mécaniques nécessaire pour créer une tâche de jonction.
+
+```sqf
+/*
+
+ 0 : <tableau> | coordonné centrale de la mission
+ 1 : <texte>   | Nom de la tâche (la position par exemple)
+ 2 : <texte>   | Description de la tâche
+ 3 : <entier>  | Taille du secteur de mission
+ 4 : <booleen> | Masquer ou Afficher les marqueurs affiché sur le carte (false ou true)
+
+Exemple
+*/
+[[4506.92,5729.59,0],"Alpha","Atteindre alpha",100,false] spawn fnc_scenario_rejoindre;
+```
+
+***
+
+**fnc_scenario_securiser**
+> Configure la tâche et les mécaniques nécessaire pour créer une tâche de nettoyage.
+
+```sqf
+/*
+
+ 0 : <tableau> | coordonné centrale de la mission
+ 1 : <texte>   | Nom de la tâche (de la zone)
+ 2 : <entier>  | Taille du secteur de mission
+
+Exemple
+*/
+[[4506.92,5729.59,0],"Alpha","Sécuriser alpha",200] spawn fnc_scenario_securiser;
 ```
 
 ***
