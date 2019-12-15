@@ -27,7 +27,7 @@
 
 ```sqf
 /*
-"_Position","_PositionLiveraison","_Cible","_NomCible","_Description","_Taille","_Visibiliter"];
+
  0 : <tableau> | coordonné centrale de la mission
  1 : <tableau> | cordonné centrale de la position où l'otage sera considéré comme sauvé
  2 : <objet>   | Le tango qui sera capturable
@@ -39,6 +39,48 @@
 Exemple 
 */
 [[4506.92,5729.59,0],[4506.92,5729.59,0],tango,"Jean-luc","Capturer Jean-Luc",100,false] spawn fnc_scenario_apprehender;
+```
+
+***
+
+**fnc_scenario_collecter**
+> Configure la tâche et les mécaniques nécessaire à collecter des objets
+
+```sqf
+/*
+
+ 0 : <tableau> | coordonné centrale de la mission
+ 1 : <tableau> | Liste des objets à collecter
+ 2 : <texte>   | Nom des objets
+ 3 : <texte>   | Nom des objets à collecter qui sera affiché en tâche
+ 4 : <texte>   | Description de la tâche
+ 5 : <entier>  | Taille du secteur de mission
+ 6 : <booleen> | Masquer ou Afficher les marqueurs affiché sur le carte (false ou true)
+
+Exemple 
+*/
+[[4506.92,5729.59,0],[doc_0,doc_1],"Les documents","Collecter les documents",100,false] spawn fnc_scenario_collecter;
+```
+
+***
+
+**fnc_scenario_detruire**
+> Configure la tâche et les mécaniques nécessaire à détruire des objets
+
+```sqf
+/*
+
+ 0 : <tableau> | coordonné centrale de la mission
+ 1 : <tableau> | Liste des objets à collecter
+ 2 : <texte>   | Nom des objets
+ 3 : <texte>   | Nom des objets à détruire qui sera affiché en tâche
+ 4 : <texte>   | Description de la tâche
+ 5 : <entier>  | Taille du secteur de mission
+ 6 : <booleen> | Masquer ou Afficher les marqueurs affiché sur le carte (false ou true)
+
+Exemple 
+*/
+[[4506.92,5729.59,0],[voiture_0,voiture_1],"Voitures","Détruire les voitures",100,false] spawn fnc_scenario_detruire;
 ```
 
 ***
