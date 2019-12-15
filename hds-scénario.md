@@ -12,8 +12,6 @@
 
 **fnc_scenario_rejoindre**
 
-**fnc_scenario_renfort**
-
 **fnc_scenario_telecharger**
 
 **fnc_scenario_voler**
