@@ -29,7 +29,7 @@
 /*
 
  0 : <tableau> | coordonné centrale de la mission
- 1 : <tableau> | cordonné centrale de la position où l'otage sera considéré comme sauvé
+ 1 : <tableau> | cordonné centrale de la position où la cible sera considéré comme extraite
  2 : <objet>   | Le tango qui sera capturable
  3 : <texte>   | Nom de la cible
  4 : <texte>   | Description de la tâche
@@ -81,6 +81,27 @@ Exemple
 Exemple 
 */
 [[4506.92,5729.59,0],[voiture_0,voiture_1],"Voitures","Détruire les voitures",100,false] spawn fnc_scenario_detruire;
+```
+
+***
+
+**fnc_scenario_otage**
+> Configure la tâche et les mécaniques nécessaire à libérer et sauver des otages
+
+```sqf
+/*
+
+ 0 : <tableau> | coordonné centrale de la mission
+ 1 : <tableau> | coordonné ou les otages seront considérés sauvés
+ 2 : <tableau> | Liste des personnage à sauver
+ 3 : <texte>   | Nom du groupe d'otages affiché par la tâche
+ 4 : <texte>   | Description de la tâche
+ 5 : <entier>  | Taille du secteur de mission
+ 6 : <booleen> | Masquer ou Afficher les marqueurs affiché sur le carte (false ou true)
+
+Exemple
+*/
+[[4506.92,5729.59,0],[4506.92,5729.59,0],[coco_1,coco_2],"Les otages","Libérer les otages",100,false] spawn fnc_scenario_otage;
 ```
 
 ***
