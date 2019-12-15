@@ -19,5 +19,3 @@
 **fnc_scenario_voler**
 
 **fnc_scenario_securiser**
-
-**fnc_scenario_init**
