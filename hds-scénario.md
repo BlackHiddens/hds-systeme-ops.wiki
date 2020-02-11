@@ -195,9 +195,8 @@ params ["_Position","_Cible","_NomCible","_Description"];
  3 : <texte>   | Description
 
 Exemple
-[[4506.92,5729.59,0],camion,"le camion","voler le camion"] spawn fnc_scenario_voler;
 */
-
+[[4506.92,5729.59,0],camion,"le camion","voler le camion"] spawn fnc_scenario_voler;
 ```
 
 ***
