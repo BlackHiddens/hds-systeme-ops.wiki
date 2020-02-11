@@ -182,6 +182,8 @@ Exemple
 ```
 
 ***
+**fnc_scenario_voler**
+> Configure une tache de vol.
 
 ```sqf
 /*
