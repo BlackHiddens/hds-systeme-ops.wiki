@@ -200,7 +200,7 @@ Exemple
 ***
 
 **fnc_scenario_missions**
-> Configure la tâche et les mécaniques nécessaire pour créer une tâche de larcin.
+> Configure une opération composée de plusieurs mission et de plusieurs et de tâches généré aléatoirement.
 
 ```sqf
 /*
