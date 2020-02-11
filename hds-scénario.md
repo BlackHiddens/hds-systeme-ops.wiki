@@ -18,6 +18,8 @@
 
 **fnc_scenario_securiser**
 
+**fnc_scenario_missions**
+
 ***
 
 **fnc_scenario_apprehender**
@@ -181,9 +183,6 @@ Exemple
 
 ***
 
-**fnc_scenario_voler**
-> Configure la tâche et les mécaniques nécessaire pour créer une tâche de larcin.
-
 ```sqf
 /*
 params ["_Position","_Cible","_NomCible","_Description"];
@@ -195,7 +194,28 @@ params ["_Position","_Cible","_NomCible","_Description"];
 
 Exemple
 */
-[[4506.92,5729.59,0],Camion_0,"Un camion","Voler le camion"] spawn fnc_scenario_voler;
+[300,6,3,4,['NameCity','NameLocal','NameVillage'],true,false,3] spawn fnc_scenario_missions;
 ```
 
+***
+
+**fnc_scenario_missions**
+> Configure la tâche et les mécaniques nécessaire pour créer une tâche de larcin.
+
+```sqf
+/*
+params["_rayon","_faction","_nbsmissions","_difficulter","_typelocalisation","_civil","_aleatoirefaction","_nombre_de_taches"]];
+
+ 0 : <entier>  | Le périmétre des missions qui seront générées
+ 1 : <entier>  | La faction qui sera générée. ce paramétre est ignoré si le paramètre 6 est sur "vrai"
+ 2 : <entier>  | Nombre de mission générées
+ 3 : <entier>  | Ratio de difficulté des missions
+ 4 : <tableau> | tableau de type de lieux ou pourrons apparaitre les missions [En savoir plus](https://community.bistudio.com/wiki/Location)
+ 5 : <boleen>  | probabilité d'avoir des civils dans la mission
+ 6 : <boleen>  | Activer le mode de faction aléatoire par mission. le paramètre 1 est ignoré dans ce cas
+ 7 : <entier>  | Nombre de tâche à effectuer dans une mission générée
+Exemple
+*/
+[700,0,2,1,['NameCity','NameLocal','NameVillage'],true,false,3] spawn fnc_hds_missions;
+```
 ***
