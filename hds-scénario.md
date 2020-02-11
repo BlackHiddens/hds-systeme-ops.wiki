@@ -194,7 +194,7 @@ params ["_Position","_Cible","_NomCible","_Description"];
 
 Exemple
 */
-[300,6,3,4,['NameCity','NameLocal','NameVillage'],true,false,3] spawn fnc_scenario_missions;
+
 ```
 
 ***
