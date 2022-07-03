@@ -33,6 +33,7 @@ Afin d'installer le script, vous devez déposer le contenu du dossier **hds-ops*
 Cela se fera via le fichier **mes-parametres.sqf** qui se situe à la racine du dossier ArmA3.
 Voici comment se présente le fichier et ce qui vous concerne.
 
+### Les général de mission
 
 ```sqf
 //Mes outils
@@ -61,6 +62,37 @@ sontdesappuispilotes = [];
 sontdesappuiscontractor = [];
 
 ```
+#### Outils
+hdsversion : version du scénario (optionnel).
+hdsnombase : nom de votre base (IA trouvera votre base par déduction).
+hdssysteme : vrai ou faux pour faire la chasse aux bugs.
+
+#### Objets scripté
+
+Les slots sont automatiquement configurés par le script. En effet, les hds vont paramétrer les slots selon leurs affectations. Cela permettra d'appeler des appuis si nécessaire et paramétré.
+
+sontdesmanageurs : Tous les slots de chefs
+sontdesexpertcoms : Tous les slots d'opérateur radio. Ils pourront avoir des options supplémentaires d'appel de renfort.
+sontdesmedecins : Tous les slots de médecin.
+sontdesingenieurs : tous les slots de mécanicien. Ils pourront réparer des véhicules.
+sontdespilotes : Tous les pilotes. Les pilotes sont généralement livrés à eux même. Afin de rendre les pilotes indépendants. Les pilotes peuvent générer de l'équipage dans leur véhicules. Si le garage virtuel est activé alors vous n'entendrez plus parler de lui durant vos missions immersives.
+sontdescontractor : Les contracteurs peuvent appeler des renforts terrestres et sont reliés à l'appui que vous aurez installé.
+
+#### Affectation des appuis.
+
+Par défaut, il n'y a que les managers et les opérateurs radio qui peuvent solliciter de l'appui. Mais comme indiqué ci-dessous, tout le monde peut avoir l'option.
+
+```sqf
+sontdesappuismanageurs = [radio_appui];
+sontdesappuisexoertcoms = [radio_appui];
+sontdesappuismedicals = [radio_appui];
+sontdesappuisingenieurs = [radio_appui];
+sontdesappuispilotes = [radio_appui];
+sontdesappuiscontractor = [radio_appui];
+```
+
+### Les paramètre de la description du scénario.
+
 > Vous pouvez aussi modifié le fichier description.ext selon vos désirs.
 
 ```sqf
