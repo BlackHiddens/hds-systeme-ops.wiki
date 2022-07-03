@@ -1,7 +1,8 @@
 # Le hiddens-système-opération (hds-ops)
 
-Ce projet est un framework de développement arma 3. il permet d'éditer et de développer des missions complexe et scénariser en un temps record. Grace à cela, il est possible de se concentrer sur les détails du scénario et non sur la technique et les limites du possible.
-
+Ce projet est un Framework de développement ArmA3. Il permet d’éditer et de développer des missions complexes et scénarisées en un temps record. Grâce à cela, il est possible de se concentrer sur les détails du scénario et non sur la technique et les limites du possible.
+De plus, les éditeurs oublient souvent quelques petits détails, comme celui de paramétrer les fractions ou encore de désactiver les IA des slots. Ce Framwork de paramètre a votre place.
+ 
 hds-ops fonctionne en synergie avec les sous projet ci-dessous appelé **modules**
 
 ### hds-tactique
