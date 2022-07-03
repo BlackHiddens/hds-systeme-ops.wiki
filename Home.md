@@ -27,11 +27,11 @@ Afin d'installer le script, vous devez déposer le contenu du dossier **hds-ops*
 
 # Interagir comment ?
 
-> En modifiant les paramètres pour commencer
+> En modifiant les paramètres et en adaptant de description à votre scénario.
 
-**hds-ops** doit être avant toutes choses configurer selon la mission que vous préparez.
-Cela se fera via le fichier **mes-parametres.sqf** qui se situe à la racine du dossier arma 3.
-Voici comment ce présente le fichier et ce qui vous concerne
+**hds-ops** doit être avant toute chose configuré selon la mission que vous préparez.
+Cela se fera via le fichier **mes-parametres.sqf** qui se situe à la racine du dossier ArmA3.
+Voici comment se présente le fichier et ce qui vous concerne.
 
 
 ```sqf
@@ -61,6 +61,21 @@ sontdesappuispilotes = [];
 sontdesappuiscontractor = [];
 
 ```
+> Vous pouvez aussi modifié le fichier description.ext selon vos désirs.
+
+```sqf
+author="Hidden's";
+OnLoadName = "Hidden's|hds";
+
+RespawnOnStart = 0;
+respawnDelay = 5;
+respawnVehicleDelay = 5;
+disabledAI = 1;
+respawnDialog = 1;
+respawn = 3;
+ticketWEST = 10;
+```
+
 ## Maintenant, où doit-je écrire mon scénario ?
 
 > dans le fichier init-scenario.sqf qui se trouve dans hdssystem\init-scenario.sqf
