@@ -63,6 +63,7 @@ sontdesappuiscontractor = [];
 
 ```
 #### Outils
+
 hdsversion : version du scénario (optionnel).
 hdsnombase : nom de votre base (IA trouvera votre base par déduction).
 hdssysteme : vrai ou faux pour faire la chasse aux bugs.
@@ -71,13 +72,14 @@ hdssysteme : vrai ou faux pour faire la chasse aux bugs.
 
 Les slots sont automatiquement configurés par le script. En effet, les hds vont paramétrer les slots selon leurs affectations. Cela permettra d'appeler des appuis si nécessaire et paramétré.
 
+```sqf
 sontdesmanageurs : Tous les slots de chefs
 sontdesexpertcoms : Tous les slots d'opérateur radio. Ils pourront avoir des options supplémentaires d'appel de renfort.
 sontdesmedecins : Tous les slots de médecin.
 sontdesingenieurs : tous les slots de mécanicien. Ils pourront réparer des véhicules.
 sontdespilotes : Tous les pilotes. Les pilotes sont généralement livrés à eux même. Afin de rendre les pilotes indépendants. Les pilotes peuvent générer de l'équipage dans leur véhicules. Si le garage virtuel est activé alors vous n'entendrez plus parler de lui durant vos missions immersives.
 sontdescontractor : Les contracteurs peuvent appeler des renforts terrestres et sont reliés à l'appui que vous aurez installé.
-
+```
 #### Affectation des appuis.
 
 Par défaut, il n'y a que les managers et les opérateurs radio qui peuvent solliciter de l'appui. Mais comme indiqué ci-dessous, tout le monde peut avoir l'option.
