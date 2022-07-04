@@ -119,6 +119,9 @@ Ce fichier est votre journal de bord. C'est lui qui déroulera votre mission.
 C'est le seul autre fichier dans lequel vous devriez écrire
 
 **Exemple d'une mission publique.**
+
+Dans ce scénario, 5 missions différentes avec des factions aléatoires selon les modes activés sur le serveur seront proposées aux joueurs. Les civils sont présents sur le secteur et peuvent circuler sur les routes. fnc_scenario_int est à configurer ainsi par défaut inutile de la changer.
+
 ```sqf
 //initialisation du contexte de mission
 [0,0,10] call fnc_scenario_init; //[nombre_tache_scenario,prix_renumeration,pointdevehicule] call fnc_scenario_init;
@@ -131,6 +134,12 @@ C'est le seul autre fichier dans lequel vous devriez écrire
 
 ```
 **Exemple d'un scénario privé.**
+
+Dans cette mission scénarisée, 3 appels de renfort alliés sont possibles et il y a du trafic civil.
+L'objectif est de récupérer 2 otages. Quand ils seront récupérés, l'ennemi attaquera votre base.
+
+La zone sera occupée par des ennemis et le commandant IA planifiera entre 3 et 5 opérations sur une zone de 500 à mettre autour de la mission si c'est une de ses troupes vous décèle. La faction est rebelle.
+
 ```sqf
 //initialisation du contexte de mission
 [0,0,10] call fnc_scenario_init; //[nombre_tache_scenario,prix_renumeration,pointdevehicule] call fnc_scenario_init;
