@@ -34,7 +34,7 @@ Afin d'installer le script, vous devez déposer le contenu du dossier **hds-ops*
 Cela se fera via le fichier **mes-parametres.sqf** qui se situe à la racine du dossier ArmA3.
 Voici comment se présente le fichier et ce qui vous concerne.
 
-### La génération de mission
+### Le paramétrages de base
 
 ```sqf
 //Mes outils
