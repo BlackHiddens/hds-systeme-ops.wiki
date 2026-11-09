@@ -1,167 +1,72 @@
-# Le hiddens-système-opération (hds-ops)
+# Hiddens Système Opérations (hds-ops)
 
-Ce projet est un Framework de développement ArmA3. Il permet d’éditer et de développer des missions complexes et scénarisées en un temps record. Grâce à cela, il est possible de se concentrer sur les détails du scénario et non sur la technique et les limites du possible. passez plus de temps sur l'ambiance de mission sera plus simple.
+> **Un framework Arma 3 pour créer des missions complexes et scénarisées en un temps record.**
+> Concentre-toi sur l'ambiance et l'histoire de ta mission, pas sur la technique et les limites du possible.
 
-De plus, les éditeurs oublient souvent quelques petits détails, comme celui de paramétrer les fractions ou encore de désactiver les IA des slots. Ce Framwork de paramètre a votre place.
- 
-hds-ops fonctionne en synergie avec les sous projet ci-dessous appelé **modules**
+hds-ops s'occupe aussi des petits détails que les éditeurs oublient souvent : paramétrer les factions, désactiver les IA des slots joueurs, créer un point de réapparition, etc.
 
-### hds-tactique
-> Ce module regroupe plusieurs fonctions ayant pour but de commander les troupes d'IA. il déclenche des évènements comment une demande de renfort terrestre ou encore un appui aérien si la faction le permet.
+---
 
-### hds-missions
-> Ce module regroupe plusieurs fonctions ayant pour but de gérer la création de mission automatique. en utilisant les autres modules pour le faire, il peux créer une missions de toutes pièce sans avoir besoin d'éditer votre mission.
+## Démarrer en 3 étapes
 
-### hds-occupations
-> Ce module regroupe plusieurs fonctions ayant pour but de générer de l'occupation sur zone. Cela va du civil au personnel dangereux. Il travail en synergie avec les autres modules afin d'affiner ses performance et ses possibilités.
+| Étape | Ce que tu fais | Page |
+|:-:|---|---|
+| **1** | Copier hds-ops dans ta mission et vérifier les prérequis | [Installation](Installation) |
+| **2** | Déclarer tes slots, objets et options dans `mes-parametres.sqf` | [Configuration](Configuration) |
+| **3** | Écrire le déroulement de ta mission dans `hdssystem\init-scenario.sqf` | [Écrire son scénario](Ecrire-son-scenario) |
 
-### hds-scenario
-> Ce module regroupe plusieurs fonctions ayant pour but de vous permettre de créer un scénario très détaillés. il possible aussi l'un des fichiers les plus important. int-scenario.sqf qui sera littéralement votre feuille d'instruction pour créer lé déroulement de votre scénario ou et opération. 
-
-***
-
-# Où commencer ?
-
-> Par l'installation !
-
-Afin d'installer le script, vous devez déposer le contenu du dossier **hds-ops** à la racine du dossier de votre mission. Voilà le script est prêt à interagir avec votre mission.
-
-# Interagir comment ?
-
-> En modifiant les paramètres et en adaptant de description à votre scénario.
-
-**hds-ops** doit être avant toute chose configuré selon la mission que vous préparez.
-Cela se fera via le fichier **mes-parametres.sqf** qui se situe à la racine du dossier ArmA3.
-Voici comment se présente le fichier et ce qui vous concerne.
-
-### Le paramétrages de base
+**Exemple complet d'une mission publique** (5 missions aléatoires enchaînées, avec civils et trafic routier) :
 
 ```sqf
-//Mes outils
-hdsversion = "hdss-ops.alpha";   //Version du hds-systeme-opsn
-hdsnombase = ["hdss-ros-base"];  //Nom du marqueur de votre base (Optionnel)
-hdssysteme = false;              //Mode debuggé activé
-//Tous mes objets scriptés
-lelieuestunvehicule = false;     //Le lieu médical est un véhicule ? sinon c'est un lieu
-sontdeslieudesoin = [soins];    //Liste des objets qui sont des lieux de soins
-sontdesarsenales = [];          //Liste des objets qui sont des arsenales
-sontdespostesdecommunications = []; //liste des objets qui sont des terminal de communications (Il met à disposition des ressources pour les joueurs)
-estungarage = [ordinateur,[3018.75,5884.02,0]];//objet pouvant faire aussi de terminal de garage ainsi que la position de spawn des véhicules achetés
-//Tous les slots
-sontdesmanageurs = ["chef_one","chef_two"];
-sontdesexpertcoms = ["communication_one","communication_two"];
-sontdesmedecins = ["medecin_one","medecin_two"];
-sontdesingenieurs = ["mecano_one","mecano_two"];
-sontdespilotes = ["pilote_one","pilote_two"];
-sontdescontractor = ["contractor_1","contractor_2","contractor_3","contractor_4"];
-//Tous les appuis
-sontdesappuismanageurs = [Demandeur_appui];
-sontdesappuisexoertcoms = [Demandeur_appui];
-sontdesappuismedicals = [];
-sontdesappuisingenieurs = [];
-sontdesappuispilotes = [];
-sontdesappuiscontractor = [];
+[0,0,10] call fnc_scenario_init;   // contexte de mission
+[3,west] call fnc_renfort_init;    // 3 appels de renfort alliés
+[] spawn fnc_engima_traffic;       // trafic routier civil
 
-```
-#### Outils
-
-hdsversion : version du scénario (optionnel).
-hdsnombase : nom de votre base (IA trouvera votre base par déduction).
-hdssysteme : vrai ou faux pour faire la chasse aux bugs.
-
-#### Objets scripté
-
-Les slots sont automatiquement configurés par le script. En effet, les hds vont paramétrer les slots selon leurs affectations. Cela permettra d'appeler des appuis si nécessaire et paramétré.
-
-
-1. sontdesmanageurs : Tous les slots de chefs
-2. sontdesexpertcoms : Tous les slots d'opérateur radio. Ils pourront avoir des options supplémentaires d'appel de renfort.
-3. sontdesmedecins : Tous les slots de médecin.
-4. sontdesingenieurs : tous les slots de mécanicien. Ils pourront réparer des véhicules.
-5. sontdespilotes : Tous les pilotes. Les pilotes sont généralement livrés à eux même. Afin de rendre les pilotes indépendants. Les pilotes peuvent générer de l'équipage dans leur véhicules. Si le garage virtuel est activé alors vous n'entendrez plus parler de lui durant vos missions immersives.
-6. sontdescontractor : Les contracteurs peuvent appeler des renforts terrestres et sont reliés à l'appui que vous aurez installé.
-
-#### Affectation des appuis.
-
-Par défaut, il n'y a que les managers et les opérateurs radio qui peuvent solliciter de l'appui. Mais comme indiqué ci-dessous, tout le monde peut avoir l'option.
-
-```sqf
-sontdesappuismanageurs = [radio_appui];
-sontdesappuisexoertcoms = [radio_appui];
-sontdesappuismedicals = [radio_appui];
-sontdesappuisingenieurs = [radio_appui];
-sontdesappuispilotes = [radio_appui];
-sontdesappuiscontractor = [radio_appui];
+[500,0,5,1,["NameVillage","NameLocal"],true,true,1] spawn fnc_hds_missions;
 ```
 
-### Les paramètre de la description du scénario.
+---
 
-> Vous pouvez aussi modifié le fichier description.ext selon vos désirs.
+## Ce que hds-ops fait tout seul
 
-```sqf
-author="Hidden's";
-OnLoadName = "Hidden's|hds";
+- Désactive les IA des slots joueurs à la connexion.
+- Force la première réapparition sans tenir compte des marqueurs de réapparition.
+- Crée automatiquement un point de réapparition BLUFOR là où se trouvent les premiers joueurs connectés.
+- Pose un marqueur BLUFOR (zone de 100 m) sur cette première zone d'apparition.
+- Détecte les addons présents (ACE3, RHS, Project OPFOR…) et active le contenu correspondant.
+- Configure les slots (chefs, radios, médecins, ingénieurs, pilotes, contractors) selon leur rôle : voir [Configuration](Configuration#les-slots-joueurs).
 
-RespawnOnStart = 0;
-respawnDelay = 5;
-respawnVehicleDelay = 5;
-disabledAI = 1;
-respawnDialog = 1;
-respawn = 3;
-ticketWEST = 10;
-```
+---
 
-## Maintenant, où doit-je écrire mon scénario ?
+## Les modules
 
-> dans le fichier init-scenario.sqf qui se trouve dans hdssystem\init-scenario.sqf
+hds-ops fonctionne avec quatre modules principaux. Ils travaillent ensemble : un module en appelle un autre pour affiner ses possibilités.
 
-Ce fichier est votre journal de bord. C'est lui qui déroulera votre mission.
-2 exemples de missions. Un scénario de soirée et une mission public à laisser tourner en semaine.
-C'est le seul autre fichier dans lequel vous devriez écrire
+| Module | Dossier | Rôle |
+|---|---|---|
+| **hds-occupations** | `modules\occupations` | Peuple une zone : civils, garnisons, patrouilles, véhicules, renforts alliés. |
+| **hds-tactiques** | `modules\tactiques` | Commande les troupes IA : renfort terrestre, contre-attaque, appui hélicoptère, insertion. |
+| **hds-missions** | `modules\missions` | Génère des missions automatiques, sans éditer ta mission. |
+| **hds-scenario** | `modules\scenario` | Tâches scénarisées (otages, destruction, collecte…). Il s'écrit dans `init-scenario.sqf`, ta « feuille d'instructions ». |
 
-**Exemple d'une mission publique.**
+Et aussi :
 
-Dans ce scénario, 5 missions différentes avec des factions aléatoires selon les modes activés sur le serveur seront proposées aux joueurs. Les civils sont présents sur le secteur et peuvent circuler sur les routes. fnc_scenario_int est à configurer ainsi par défaut inutile de la changer.
+- le dossier `hdssystem\fonctions` : arsenaux, lieux de soins, postes de communication, garage virtuel, boutique, ravitaillement… (voir [Référence des fonctions](Reference-des-fonctions)) ;
+- un module expérimental `commandant` (voir [Architecture](Architecture#le-module-commandant)) ;
+- des outils intégrés : **gcam** (caméra), **Engima's Traffic** (trafic civil) et **Virtual Garage**.
 
-```sqf
-//initialisation du contexte de mission
-[0,0,10] call fnc_scenario_init; //[nombre_tache_scenario,prix_renumeration,pointdevehicule] call fnc_scenario_init;
-[3,west] call fnc_renfort_init;  //[nombre_appel_renfort,camps_des_renforts] call fnc_renfort_init
-[] spawn fnc_engima_traffic;     //traffic routier civil
+---
 
-//[<entier>:rayon,<entier>:faction,<entier>:nombremissions,<tableau>:typelocalisation,<booleen>:civil,<booleen>:factionaléatoire] spawn fnc_hds_missions;
+## Toutes les pages
 
-[150,1,5,1,["NameVillage","NameLocal"],true,true] spawn fnc_hds_missions;
+| Page | Contenu |
+|---|---|
+| [Installation](Installation) | Prérequis, copie des fichiers, préparation de l'éditeur |
+| [Configuration](Configuration) | Tout `mes-parametres.sqf` : objets, slots, appuis, options, prix |
+| [Écrire son scénario](Ecrire-son-scenario) | `init-scenario.sqf`, exemples public et privé |
+| [Référence des fonctions](Reference-des-fonctions) | Paramètres de chaque fonction |
+| [Factions](Factions) | Numéros de faction (0 à 7) et addons requis |
+| [Architecture](Architecture) | Ordre de démarrage, convention des fonctions, étendre le projet |
+| [Dépannage](Depannage) | Problèmes fréquents, limites connues |
 
-```
-**Exemple d'un scénario privé.**
-
-Dans cette mission scénarisée, 3 appels de renfort alliés sont possibles et il y a du trafic civil.
-L'objectif est de récupérer 2 otages. Quand ils seront récupérés, l'ennemi attaquera votre base.
-
-La zone sera occupée par des ennemis et le commandant IA planifiera entre 3 et 5 opérations sur une zone de 500 à mettre autour de la mission si c'est une de ses troupes vous décèle. La faction est rebelle.
-
-```sqf
-//initialisation du contexte de mission
-[0,0,10] call fnc_scenario_init; //[nombre_tache_scenario,prix_renumeration,pointdevehicule] call fnc_scenario_init;
-[3,west] call fnc_renfort_init;  //[nombre_appel_renfort,camps_des_renforts] call fnc_renfort_init
-[] spawn fnc_engima_traffic;     //traffic routier civil
-
-//-----------------Objectifs et déroulement----------------------
-//le hds-tactique surveille la zone et peut créer des évènements inconnu
-[[4506.92,5729.59,0],500,6,3,5] spawn fnc_tactique_plannification;
-//le hds_occupation génère des ennemi dans la zone
-[[4506.92,5729.59,0],1,6,500,false] spawn fnc_hds_occupations;
-//Une mission d'extraction de pilote est générée
-[[4506.92,5729.59,0],[4847.85,4598.72,0],[otage_0,otage_1],"pilotes de l'IDAP","Trouver et libérer les pilotes de l'IDAP",50,false] spawn fnc_scenario_otage;
-
-//Attendre qu'une mission soit faite
-waituntil {tache_scenario > 1};
-
-//une contre attaque ennemi est donnée au coordonnée indiquée
-[[4502.1,5681.85,0],2,5,700,6,false] spawn fnc_tactique_contreattaque;
-
-```
-
-> des exemples simples. cela vous permettra de vous concentrer sur l'ambiance de votre mission et non sa mécanique et son déroulement.
-Si vous souhaitez plus d'informations, il est possible de poser vos questions
+*Version du script : `ai-hds-systeme.stable` (variable `hdsversion`).*
